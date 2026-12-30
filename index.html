@@ -29,6 +29,8 @@ main { padding:0 20px }
 section { margin-top:18px }
 h2 { display:flex; gap:8px; align-items:baseline; margin:0 0 6px; font-size:15px; letter-spacing:-.3px }
 h2::after { content:""; flex:1; border-top:1px solid var(--rule); align-self:center; margin-left:4px }
+#about p { margin:5px 0; line-height:1.5 }
+#about a { color:#983800; text-decoration:underline; text-underline-offset:2px; white-space:nowrap }
 h2 small,.meta,.side,.note,.zip,footer { font-size:12px; color:var(--muted); font-weight:normal; letter-spacing:0 }
 .ranked { padding:0; margin:0; list-style:none; counter-reset:row }
 .ranked li { display:grid; grid-template-columns:2em 1fr auto; column-gap:9px; padding:3px 0;
@@ -92,6 +94,14 @@ footer { padding:13px 0 16px; margin-top:16px; border-top:2px solid var(--orange
 </header>
 
 <main class="wrap">
+  <section id="about" aria-labelledby="h-about">
+    <h2 id="h-about">About</h2>
+    <p>I work at AWS and study AI security as a part-time grad student at UC Berkeley.</p>
+    <p>I love using AI to tackle hard problems in quantum computing. I’m currently ranked <a href="https://qarena.ai/rankings">#1 on QArena</a>.</p>
+    <p>Outside of work, I enjoy mentoring students and professionals navigating careers in technology.</p>
+    <p>Big fan of sunny places, long road trips, car camping, and occasionally getting lost in the woods.</p>
+  </section>
+
   <section id="writing" aria-labelledby="h-writing">
     <h2 id="h-writing">Writing <small>26</small></h2>
     <ol class="ranked">
@@ -147,7 +157,7 @@ footer { padding:13px 0 16px; margin-top:16px; border-top:2px solid var(--orange
 
   <section id="qarena" aria-labelledby="h-qarena">
     <h2 id="h-qarena">QArena <small>10 proved optima</small></h2>
-    <p class="stats"><a href="https://qarena.ai/u/dsouvage">@dsouvage</a> · <a href="https://qarena.ai/rankings">#1 overall</a> · 75 gold · 48 silver · 132 records <span class="meta">(Dec 2026)</span></p>
+    <p class="stats"><a href="https://qarena.ai/u/dsouvage">@dsouvage</a> · <a href="https://qarena.ai/rankings">#1 overall</a> · 76 gold · 47 silver · 131 records <span class="meta">(Dec 2026)</span></p>
     <p class="note">QArena independently verified these AI-generated lower bounds under its <a href="https://qarena.ai/docs">benchmark rules</a>.</p>
     <ol class="ranked">
       <li><span><a href="https://qarena.ai/b/emitter/leaderboard?i=grid-4x4">Photonic grid, 4×4</a> <span class="meta">(7 gates, 4 emitters) · <a class="zip" aria-label="Download proof for Photonic grid, 4×4 (ZIP)" href="https://qarena.ai/proofs/emitter/grid-4x4/emitter-grid-4x4-dsouvage.zip">proof.zip</a></span></span><time class="side" datetime="2026-12-29" title="Verified Dec 29, 2026">2026-12-29</time></li>
