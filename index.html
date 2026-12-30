@@ -63,11 +63,18 @@ footer { padding:13px 0 16px; margin-top:16px; border-top:2px solid var(--orange
   .ranked li+li { border-top:1px dotted var(--rule) }
   footer { line-height:2 }
 }
-@media (max-width:380px) {
+@media (max-width:430px) {
+  .mast .wrap { display:grid; grid-template-columns:1fr auto auto }
+  h1 { grid-column:1 / 3 }
+  nav { margin:0; font-size:12px }
+  nav a+a::before { margin:0 6px }
+  .ext { display:contents }
+  .ext a:last-child { grid-area:1 / 3; justify-self:end }
+  .ext a:not(:last-child) { order:4 }
   .ext a::after { content:none }
+}
+@media (max-width:380px) {
   h1 { font-size:14px }
-  .ext { gap:8px; font-size:11px }
-  .side,.zip { font-size:12px }
 }
 </style>
 </head>
@@ -89,6 +96,7 @@ footer { padding:13px 0 16px; margin-top:16px; border-top:2px solid var(--orange
     <div class="ext">
       <a href="https://github.com/dsouvage" rel="me">GitHub</a>
       <a href="https://muckrack.com/dylan-souvage/portfolio" rel="me">Muck Rack</a>
+      <a href="https://www.linkedin.com/in/dylan-souvage/" rel="me">LinkedIn</a>
     </div>
   </div>
 </header>
