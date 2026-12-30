@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dylan Souvage</title>
+<meta name="description" content="Dylan Souvage’s articles, talks and verified QArena optimality proofs.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ff6600' d='M0 0h32v32H0z'/%3E%3Cpath fill='none' stroke='white' stroke-width='3.4' d='M8 6h6a10 10 0 0 1 0 20H8z'/%3E%3C/svg%3E">
+<style>
+:root { --paper:#f7f7ef; --ink:#191916; --muted:#68695f; --rule:#dcddd2; --orange:#ff690a }
+* { box-sizing:border-box }
+html { background:#fff; scroll-padding-top:1rem }
+body { margin:10px auto; width:min(97%,960px); background:var(--paper); color:var(--ink);
+  font:14px/1.45 Verdana,Geneva,sans-serif }
+a { color:inherit; text-decoration:none }
+a:hover, summary:hover { text-decoration:underline; text-underline-offset:3px }
+a:focus-visible, summary:focus-visible { outline:2px solid #143d83; outline-offset:2px }
+.mast { color:#111; background:var(--orange) }
+.mast .wrap,.brand,nav,.ext { display:flex; align-items:center }
+.mast .wrap { padding:5px 12px 5px 6px; gap:21px }
+h1 { margin:0; font-size:16px; letter-spacing:-.45px }
+.brand { gap:8px }
+.brand svg { width:30px; height:26px; padding:3px; border:1.5px solid #fff }
+nav,.ext { font-size:13px }
+nav a+a::before { display:inline-block; content:"|"; color:#7c3100; margin:0 9px }
+.ext { margin-left:auto; gap:15px }
+.ext a::after { content:"↗"; padding-left:3px; font-family:Arial,sans-serif }
+main { padding:0 20px }
+section { margin-top:18px }
+h2 { display:flex; gap:8px; align-items:baseline; margin:0 0 6px; font-size:15px; letter-spacing:-.3px }
+h2::after { content:""; flex:1; border-top:1px solid var(--rule); align-self:center; margin-left:4px }
+h2 small,.meta,.side,.note,.zip,summary,footer { font-size:12px; color:var(--muted); font-weight:normal; letter-spacing:0 }
+.ranked { padding:0; margin:0; list-style:none; counter-reset:row }
+#writing details ol { counter-reset:row 6 }
+#talks details ol { counter-reset:row 4 }
+.ranked li { display:grid; grid-template-columns:2em 1fr auto; column-gap:9px; padding:3px 0;
+  align-items:baseline; font-variant-numeric:tabular-nums; counter-increment:row }
+.ranked li::before { content:counter(row) "."; color:#818278; font-size:13px; text-align:right }
+.ranked li>span:first-of-type a:visited { color:#675e71 }
+.meta { margin-left:3px }
+.side,.zip { text-align:right; white-space:nowrap }
+summary { display:inline-block; padding:4px 0; margin:2px 0 0 37px; cursor:pointer; list-style:none }
+summary::-webkit-details-marker { display:none }
+summary::before { content:"+"; font-weight:bold; margin-right:5px; color:#b64200 }
+details[open] summary::before { content:"−" }
+details[open] .more,details:not([open]) .less { display:none }
+.stats,.note { margin:0 0 3px 37px }
+.stats { font-size:13px }
+.note { margin-bottom:7px }
+.stats a,.zip { color:#983800 }
+.note a { text-decoration:underline }
+footer { padding:13px 0 16px; margin-top:16px; border-top:2px solid var(--orange); text-align:center }
+@media (max-width:740px) {
+  body { width:100%; margin:0 }
+  main { padding:0 12px }
+  .mast .wrap { gap:4px 10px; flex-wrap:wrap; padding:8px 12px }
+  nav { order:3; flex-basis:100%; margin-left:38px }
+  nav a { padding:3px 0 }
+  .ext { gap:10px; font-size:12px }
+  .ranked li { padding:6px 0; grid-template-columns:1.5em 1fr auto; gap:2px 7px }
+  .stats,.note,summary { margin-left:28px }
+  .meta { margin-left:0 }
+  .ranked .meta { display:block }
+  .ranked li+li { border-top:1px dotted var(--rule) }
+  summary { padding:8px 0 }
+  footer { line-height:2 }
+}
+@media (max-width:380px) {
+  .ext a::after { content:none }
+  h1 { font-size:14px }
+  .ext { gap:8px; font-size:11px }
+  .side,.zip { font-size:11px }
+}
+</style>
+</head>
+<body id="top">
+<header class="mast">
+  <div class="wrap">
+    <h1><a class="brand" href="#top" aria-label="Dylan Souvage, top of page">
+      <svg viewBox="0 0 30 16" aria-hidden="true" focusable="false">
+        <path d="M2 2h5a6 6 0 0 1 0 12H2z" fill="none" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M27 4.5c-.8-1.3-2.3-2-4-2-2.2 0-3.8 1-3.8 2.7 0 3.6 8 1.8 8 5.6 0 1.8-1.7 3-4.2 3-1.9 0-3.4-.8-4.2-2.2" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      Dylan Souvage
+    </a></h1>
+    <nav aria-label="Sections">
+      <a href="#writing">writing</a>
+      <a href="#talks">talks</a>
+      <a href="#qarena">QArena</a>
+    </nav>
+    <div class="ext">
+      <a href="https://github.com/dsouvage" rel="me">GitHub</a>
+      <a href="https://muckrack.com/dylan-souvage/portfolio" rel="me">Muck Rack</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="writing" aria-labelledby="h-writing">
+    <h2 id="h-writing">Writing <small>26</small></h2>
+    <ol class="ranked">
+      <li><span><a href="https://aws.amazon.com/blogs/machine-learning/governed-ai-access-to-file-data-with-nasuni-and-amazon-bedrock-agentcore/">Governed AI access to file data with Nasuni and Amazon Bedrock AgentCore</a> <span class="meta">(AWS)</span></span><span class="side">2026</span></li>
+      <li><span><a href="https://builder.aws.com/content/3HCGVfdpVWahew2k8uZVd16bpyV/deploying-kimi-k3-on-amazon-ec2">Deploying Kimi K3 on Amazon EC2</a> <span class="meta">(AWS Builder Center)</span></span><span class="side">2026</span></li>
+      <li><span><a href="https://aws.amazon.com/blogs/machine-learning/deploying-quantized-models-on-amazon-sagemaker-ai-with-unsloth/">Deploying quantized models on Amazon SageMaker AI with Unsloth</a> <span class="meta">(AWS)</span></span><span class="side">2026</span></li>
+      <li><span><a href="https://aws.amazon.com/blogs/media/recording-mobile-video-to-amazon-s3-using-amazon-kinesis-video-streams/">Recording mobile video to Amazon S3 using Amazon Kinesis Video Streams</a> <span class="meta">(AWS)</span></span><span class="side">2025</span></li>
+      <li><span><a href="https://aws.amazon.com/blogs/compute/tuning-guide-for-amd-amazon-ec2-instances/">Tuning guide for AMD Amazon EC2 instances</a> <span class="meta">(AWS)</span></span><span class="side">2025</span></li>
+      <li><span><a href="https://builder.aws.com/content/2zwJtE0MsdmLMtkgOTstKZ0bxgs/deploying-kimi-k2-on-amazon-ec2">Deploying Kimi K2 on Amazon EC2</a> <span class="meta">(AWS Builder Center · contributor)</span></span><span class="side">2025</span></li>
+    </ol>
+    <details>
+      <summary><span class="more">20 more articles</span><span class="less">Fewer articles</span></summary>
+      <ol class="ranked" start="7">
+      <li><span><a href="https://goteleport.com/blog/securing-model-context-protocol-with-teleport-and-aws/">Securing Model Context Protocol (MCP) with Teleport and AWS</a> <span class="meta">(Teleport)</span></span><span class="side">2025</span></li>
+      <li><span><a href="https://aws.amazon.com/blogs/training-and-certification/training-resources-for-system-integrators/">AWS Partner Network: Essential training resources for systems integrators</a> <span class="meta">(AWS)</span></span><span class="side">2025</span></li>
+      <li><span><a href="https://aws.amazon.com/blogs/apn/securityscorecard-and-aws-fast-track-supply-chain-risk-management/">SecurityScorecard and AWS Fast Track Supply Chain Risk Management</a> <span class="meta">(AWS)</span></span><span class="side">2025</span></li>
+      <li><span><a href="https://aws.amazon.com/blogs/apn/building-a-cloud-native-file-system-with-cloud-native-qumulo-and-amazon-s3/">Building a Cloud Native File System with Cloud Native Qumulo and Amazon S3</a> <span class="meta">(AWS)</span></span><span class="side">2025</span></li>
+      <li><span><a href="https://aws.amazon.com/blogs/apn/how-aws-and-intel-make-llms-more-accessible-and-cost-effective-with-deepseek/">How AWS and Intel make LLMs more accessible and cost-effective with DeepSeek</a> <span class="meta">(AWS)</span></span><span class="side">2025</span></li>
+      <li><span><a href="https://builder.aws.com/content/2kveh5D6VsyPO5MKYfsoZBOmD21/deploying-deepseek-r1-distill-llama-8b-on-aws-m7i-instance">Deploying DeepSeek-R1-Distill-Llama-8B on AWS m7i Instance</a> <span class="meta">(AWS Builder Center · supporting author)</span></span><span class="side">2025</span></li>
+      <li><span><a href="https://aws.amazon.com/blogs/training-and-certification/training-resources-for-isv-partners/">AWS Partner Network: Essential training resources for ISV partners</a> <span class="meta">(AWS)</span></span><span class="side">2025</span></li>
+      <li><span><a href="https://aws.amazon.com/blogs/awsmarketplace/intel-and-cintra-optimize-amazon-rds-for-postgresql/">Intel and Cintra optimize Amazon RDS for PostgreSQL</a> <span class="meta">(AWS)</span></span><span class="side">2025</span></li>
+      <li><span><a href="https://aws.amazon.com/blogs/database/how-firmex-used-aws-sct-and-aws-dms-to-move-65000-on-premises-microsoft-sql-server-databases-to-an-amazon-aurora-postgresql-cluster/">How Firmex used AWS SCT and AWS DMS to move 65,000 SQL Server databases to Aurora PostgreSQL</a> <span class="meta">(AWS)</span></span><span class="side">2024</span></li>
+      <li><span><a href="https://aws.amazon.com/blogs/training-and-certification/skilling-up-in-saas/">Skilling up in SaaS with AWS Training and Certification</a> <span class="meta">(AWS)</span></span><span class="side">2024</span></li>
+      <li><span><a href="https://aws.amazon.com/blogs/security/detecting-and-remediating-inactive-user-accounts-with-amazon-cognito/">Detecting and remediating inactive user accounts with Amazon Cognito</a> <span class="meta">(AWS)</span></span><span class="side">2024</span></li>
+      <li><span><a href="https://aws.amazon.com/blogs/security/automate-and-enhance-your-code-security-with-ai-powered-services/">Automate and enhance your code security with AI-powered services</a> <span class="meta">(AWS)</span></span><span class="side">2023</span></li>
+      <li><span><a href="https://aws.amazon.com/blogs/security/writing-iam-policies-grant-access-to-user-specific-folders-in-an-amazon-s3-bucket/">Writing IAM Policies: Grant Access to User-Specific Folders in an Amazon S3 Bucket</a> <span class="meta">(AWS · co-authored update)</span></span><span class="side">2023</span></li>
+      <li><span><a href="https://aws.amazon.com/blogs/compute/integrating-aws-waf-with-your-amazon-lightsail-instance/">Integrating AWS WAF with your Amazon Lightsail instance</a> <span class="meta">(AWS)</span></span><span class="side">2023</span></li>
+      <li><span><a href="https://dsouvage.medium.com/migrating-your-local-windows-papermc-based-minecraft-server-to-unraid-6e6ec2713d47">Migrating your local Windows PaperMC based Minecraft server to Unraid</a> <span class="meta">(Medium)</span></span><span class="side">2023</span></li>
+      <li><span><a href="https://aws.amazon.com/blogs/security/how-to-receive-alerts-when-your-iam-configuration-changes/">How to receive alerts when your IAM configuration changes</a> <span class="meta">(AWS · co-authored update)</span></span><span class="side">2023</span></li>
+      <li><span><a href="https://aws.amazon.com/blogs/training-and-certification/upskill-for-security-careers-in-the-cloud/">Upskill and reskill for security careers in the cloud</a> <span class="meta">(AWS)</span></span><span class="side">2023</span></li>
+      <li><span><a href="https://aws.amazon.com/blogs/training-and-certification/build-your-serverless-knowledge-and-earn-digital-badges/">Build your serverless knowledge and earn digital badges</a> <span class="meta">(AWS)</span></span><span class="side">2023</span></li>
+      <li><span><a href="https://dsouvage.medium.com/how-to-check-the-maintainability-of-your-code-using-code-climate-for-free-on-github-175e1a7a3f0c">How to quantifiably improve maintainability of your code using Code Climate for free on GitHub</a> <span class="meta">(Medium)</span></span><span class="side">2022</span></li>
+      <li><span><a href="https://dsouvage.medium.com/how-to-convert-a-yaml-file-to-a-flattened-json-map-in-java-658095e66258">How to convert a YAML file to a flattened JSON map in Java</a> <span class="meta">(Medium)</span></span><span class="side">2021</span></li>
+      </ol>
+    </details>
+  </section>
+
+  <section id="talks" aria-labelledby="h-talks">
+    <h2 id="h-talks">Talks <small>15</small></h2>
+    <ol class="ranked">
+      <li><span><a href="https://resources.ironmountain.com/videos-and-webinars/a/architecting-trust-why-compliance-is-the-secret-engine-of-digital-transformation">Architecting Trust: Why Compliance is the Secret Engine of Digital Transformation</a> <span class="meta">(Iron Mountain)</span></span><span class="side">panel</span></li>
+      <li><span><a href="https://www.scworld.com/cybercast/beyond-the-hype-the-cybersecurity-trends-cisos-are-keeping-an-eye-on-in-2026">Beyond the Hype: The Cybersecurity Trends CISOs are Keeping an Eye on in 2026</a> <span class="meta">(SC Media)</span></span><span class="side">panel</span></li>
+      <li><span><a href="https://www.sonatype.com/resources/webinars/autonomous-development-meets-risk">Autonomous Development Meets Real-World Risk</a> <span class="meta">(Sonatype)</span></span><span class="side">panel</span></li>
+      <li><span><a href="https://www.gremlin.com/webinars/building-resilience-from-architecture-to-production-with-aws-gremlin">Building Resilience from Architecture to Production with AWS &amp; Gremlin</a> <span class="meta">(Gremlin)</span></span><span class="side">webinar</span></li>
+    </ol>
+    <details>
+      <summary><span class="more">11 more talks</span><span class="less">Fewer talks</span></summary>
+      <ol class="ranked" start="5">
+      <li><span><a href="https://www.hackerone.com/events/ai-security-at-scale-with-aws">Secure Smarter: AI Security at Scale with Shopify, AWS, and HackerOne</a> <span class="meta">(HackerOne)</span></span><span class="side">webinar</span></li>
+      <li><span><a href="https://www.hackerone.com/events/genai-risk-best-practices-webinar">Deploy GenAI with Confidence: Best Practices to Reduce AI Application Risk</a> <span class="meta">(HackerOne)</span></span><span class="side">panel</span></li>
+      <li><span><a href="https://goteleport.com/securing-the-future-how-to-safeguard-mcp-and-agentic-ai-with-teleport-and-aws/">Securing the Future: How to Safeguard MCP and Agentic AI with Teleport and AWS</a> <span class="meta">(Teleport)</span></span><span class="side">webinar</span></li>
+      <li><span><a href="https://www.gremlin.com/webinars/improving-resilience-for-genai-workloads-on-aws">Improving Resilience for GenAI Workloads on AWS</a> <span class="meta">(Gremlin)</span></span><span class="side">roundtable</span></li>
+      <li><span><a href="https://www.brighttalk.com/webcast/19220/626646">Unlocking Secure Access: Integrating IAM with Okta, DoControl &amp; AWS</a> <span class="meta">(BrightTALK)</span></span><span class="side">webinar</span></li>
+      <li><span><a href="https://jumpcloud.com/blog/evolving-threats-expanding-solutions">IT Security Panel with AWS — JumpCloudLand 2025</a> <span class="meta">(JumpCloudLand)</span></span><span class="side">panel</span></li>
+      <li><span><a href="https://www.linkedin.com/feed/update/urn:li:activity:7412156850156044288/">State of DevOps — Sonatype</a> <span class="meta">(Sonatype)</span></span><span class="side">video</span></li>
+      <li><span><a href="https://www.youtube.com/watch?v=RPH9_ulyA4M">History of Sonatype</a> <span class="meta">(AWS)</span></span><span class="side">video</span></li>
+      <li><span><a href="https://www.youtube.com/watch?v=DdnZyXNsljQ">Open source security with Sonatype</a> <span class="meta">(AWS)</span></span><span class="side">video</span></li>
+      <li><span><a href="https://www.youtube.com/watch?v=SRiaSI_5lw0">Enabling developer velocity with Sonatype</a> <span class="meta">(AWS)</span></span><span class="side">video</span></li>
+      <li><span><a href="https://www.youtube.com/watch?v=7fcj7d5G4q4">Open source large language models with Sonatype</a> <span class="meta">(AWS)</span></span><span class="side">video</span></li>
+      </ol>
+    </details>
+  </section>
+
+  <section id="qarena" aria-labelledby="h-qarena">
+    <h2 id="h-qarena">QArena <small>10 proved optima</small></h2>
+    <p class="stats"><a href="https://qarena.ai/u/dsouvage">@dsouvage</a> · <a href="https://qarena.ai/rankings">#1 overall</a> · 75 gold · 48 silver · 132 records <span class="meta">(Dec 2026)</span></p>
+    <p class="note">QArena independently verified these AI-generated lower bounds under its <a href="https://qarena.ai/docs">benchmark rules</a>.</p>
+    <ol class="ranked">
+      <li><span><a href="https://qarena.ai/b/emitter/leaderboard?i=grid-4x4">Photonic grid, 4×4</a> <span class="meta">(7 gates, 4 emitters)</span></span> <a class="zip" aria-label="Download proof for Photonic grid, 4×4 (ZIP)" href="https://qarena.ai/proofs/emitter/grid-4x4/emitter-grid-4x4-dsouvage.zip">proof.zip</a></li>
+      <li><span><a href="https://qarena.ai/b/emitter/leaderboard?i=grid-6x6">Photonic grid, 6×6</a> <span class="meta">(17 gates, 6 emitters)</span></span> <a class="zip" aria-label="Download proof for Photonic grid, 6×6 (ZIP)" href="https://qarena.ai/proofs/emitter/grid-6x6/emitter-grid-6x6-dsouvage.zip">proof.zip</a></li>
+      <li><span><a href="https://qarena.ai/b/emitter/leaderboard?i=grid-8x8">Photonic grid, 8×8</a> <span class="meta">(31 gates, 8 emitters)</span></span> <a class="zip" aria-label="Download proof for Photonic grid, 8×8 (ZIP)" href="https://qarena.ai/proofs/emitter/grid-8x8/emitter-grid-8x8-dsouvage.zip">proof.zip</a></li>
+      <li><span><a href="https://qarena.ai/b/emitter/leaderboard?i=tree-2x7">Binary tree, depth 7</a> <span class="meta">(42 gates, 4 emitters)</span></span> <a class="zip" aria-label="Download proof for Binary tree, depth 7 (ZIP)" href="https://qarena.ai/proofs/emitter/tree-2x7/emitter-tree-2x7-dsouvage.zip">proof.zip</a></li>
+      <li><span><a href="https://qarena.ai/b/emitter/leaderboard?i=tree-3x4">Ternary tree, depth 4</a> <span class="meta">(19 gates, 4 emitters)</span></span> <a class="zip" aria-label="Download proof for Ternary tree, depth 4 (ZIP)" href="https://qarena.ai/proofs/emitter/tree-3x4/emitter-tree-3x4-dsouvage.zip">proof.zip</a></li>
+      <li><span><a href="https://qarena.ai/b/flagcheck/leaderboard?i=z08-t2-a4">Flagged parity check, weight 8</a> <span class="meta">(14 CX, 4 ancillas, 4 measurements)</span></span> <a class="zip" aria-label="Download proof for Flagged parity check, weight 8 (ZIP)" href="https://qarena.ai/proofs/flagcheck/z08-t2-a4/flagcheck-dsouvage.zip">proof.zip</a></li>
+      <li><span><a href="https://qarena.ai/b/flagcheck/leaderboard?i=z12-t2-a5">Flagged parity check, weight 12</a> <span class="meta">(18 CX, 4 ancillas, 4 measurements)</span></span> <a class="zip" aria-label="Download proof for Flagged parity check, weight 12 (ZIP)" href="https://qarena.ai/proofs/flagcheck/z08-t2-a4/flagcheck-dsouvage.zip">proof.zip</a></li>
+      <li><span><a href="https://qarena.ai/b/flagcheck/leaderboard?i=z16-t2-a5">Flagged parity check, weight 16</a> <span class="meta">(24 CX, 4 ancillas, 5 measurements)</span></span> <a class="zip" aria-label="Download proof for Flagged parity check, weight 16 (ZIP)" href="https://qarena.ai/proofs/flagcheck/z08-t2-a4/flagcheck-dsouvage.zip">proof.zip</a></li>
+      <li><span><a href="https://qarena.ai/b/distill/leaderboard?i=tri96-k2-p100">Two-output T-state distillation, p = 1/100</a> <span class="meta">(cost ≈ 8.0513663855)</span></span> <a class="zip" aria-label="Download proof for Two-output T-state distillation, p = 1/100 (ZIP)" href="https://qarena.ai/proofs/distill/tri96-k2-p100/distill-k2-p100-dsouvage.zip">proof.zip</a></li>
+      <li><span><a href="https://qarena.ai/b/distill/leaderboard?i=tri96-k2-p1000">Two-output T-state distillation, p = 1/1000</a> <span class="meta">(cost ≈ 14.3977404717)</span></span> <a class="zip" aria-label="Download proof for Two-output T-state distillation, p = 1/1000 (ZIP)" href="https://qarena.ai/proofs/distill/tri96-k2-p1000/distill-k2-p1000-dsouvage.zip">proof.zip</a></li>
+    </ol>
+  </section>
+
+  <footer><a href="https://muckrack.com/dylan-souvage/articles">Articles on Muck Rack</a> · <a href="https://qarena.ai/u/dsouvage">QArena profile</a> · <a href="#top">Back to top ↑</a></footer>
+</main>
+</body>
+</html>
