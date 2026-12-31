@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dylan Souvage</title>
-<meta name="description" content="Dylan Souvage’s writing, talks, QArena proofs and open source projects.">
+<meta name="description" content="Dylan Souvage’s writing, talks, papers, QArena proofs and open source projects.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ff6600' d='M0 0h32v32H0z'/%3E%3Cpath fill='none' stroke='white' stroke-width='3.4' d='M8 6h6a10 10 0 0 1 0 20H8z'/%3E%3C/svg%3E">
 <style>
 :root { --paper:#f7f7ef; --ink:#191916; --muted:#68695f; --rule:#dcddd2; --orange:#ff690a }
@@ -29,10 +29,16 @@ main { padding:0 20px }
 section { margin-top:18px }
 h2 { display:flex; gap:8px; align-items:baseline; margin:0 0 6px; font-size:15px; letter-spacing:-.3px }
 h2::after { content:""; flex:1; border-top:1px solid var(--rule); align-self:center; margin-left:4px }
+h3,h4 { font-size:13px; line-height:1.45; margin:13px 0 2px 37px }
+h3 { font-weight:bold }
+h4 { font-weight:normal; color:#914009; margin-top:9px }
+h2+h3,h3+h4 { margin-top:5px }
+nav a { white-space:nowrap }
 #about p { margin:5px 0; line-height:1.5 }
 #about a { color:#983800; text-decoration:underline; text-underline-offset:2px; white-space:nowrap }
 h2 small,.meta,.side,.note,.zip,footer { font-size:12px; color:var(--muted); font-weight:normal; letter-spacing:0 }
-.ranked { padding:0; margin:0; list-style:none; counter-reset:row }
+section { counter-reset:row }
+.ranked { padding:0; margin:0; list-style:none }
 .ranked li { display:grid; grid-template-columns:2em 1fr auto; column-gap:9px; padding:3px 0;
   align-items:baseline; font-variant-numeric:tabular-nums; counter-increment:row }
 .ranked li::before { content:counter(row) "."; color:#818278; font-size:13px; text-align:right }
@@ -54,7 +60,7 @@ footer { padding:13px 0 16px; margin-top:16px; border-top:2px solid var(--orange
   nav a { padding:3px 0 }
   .ext { gap:10px; font-size:12px }
   .ranked li { padding:6px 0; grid-template-columns:1.5em 1fr auto; gap:2px 7px }
-  .stats,.note { margin-left:28px }
+  .stats,.note,h3,h4 { margin-left:28px }
   .meta { margin-left:0 }
   .ranked li>span:first-of-type { display:contents }
   .ranked li>span>a { grid-column:2/-1 }
@@ -75,6 +81,7 @@ footer { padding:13px 0 16px; margin-top:16px; border-top:2px solid var(--orange
 }
 @media (max-width:380px) {
   nav a+a::before { margin:0 4px }
+  nav { font-size:11px }
   h1 { font-size:14px }
 }
 </style>
@@ -92,6 +99,7 @@ footer { padding:13px 0 16px; margin-top:16px; border-top:2px solid var(--orange
     <nav aria-label="Sections">
       <a href="#writing">writing</a>
       <a href="#talks">talks</a>
+      <a href="#papers">papers</a>
       <a href="#qarena">QArena</a>
       <a href="#open-source">open source</a>
     </nav>
@@ -113,32 +121,50 @@ footer { padding:13px 0 16px; margin-top:16px; border-top:2px solid var(--orange
   </section>
 
   <section id="writing" aria-labelledby="h-writing">
-    <h2 id="h-writing">Writing <small>26</small></h2>
+    <h2 id="h-writing">Writing <small>27</small></h2>
+    <h3>AWS Blogs</h3>
+    <h4>AI and machine learning</h4>
     <ol class="ranked">
-      <li><span><a href="https://aws.amazon.com/blogs/machine-learning/governed-ai-access-to-file-data-with-nasuni-and-amazon-bedrock-agentcore/">Governed AI access to file data with Nasuni and Amazon Bedrock AgentCore</a> <span class="meta">(AWS)</span></span><time class="side" datetime="2026-12-07" title="Published Dec 7, 2026">2026-12-07</time></li>
-      <li><span><a href="https://builder.aws.com/content/3HCGVfdpVWahew2k8uZVd16bpyV/deploying-kimi-k3-on-amazon-ec2">Deploying Kimi K3 on Amazon EC2</a> <span class="meta">(AWS Builder Center)</span></span><time class="side" datetime="2026-07-30" title="Published Jul 30, 2026">2026-07-30</time></li>
-      <li><span><a href="https://aws.amazon.com/blogs/machine-learning/deploying-quantized-models-on-amazon-sagemaker-ai-with-unsloth/">Deploying quantized models on Amazon SageMaker AI with Unsloth</a> <span class="meta">(AWS)</span></span><time class="side" datetime="2026-07-10" title="Published Jul 10, 2026">2026-07-10</time></li>
-      <li><span><a href="https://aws.amazon.com/blogs/media/recording-mobile-video-to-amazon-s3-using-amazon-kinesis-video-streams/">Recording mobile video to Amazon S3 using Amazon Kinesis Video Streams</a> <span class="meta">(AWS)</span></span><time class="side" datetime="2025-10-08" title="Published Oct 8, 2025">2025-10-08</time></li>
-      <li><span><a href="https://aws.amazon.com/blogs/compute/tuning-guide-for-amd-amazon-ec2-instances/">Tuning guide for AMD Amazon EC2 instances</a> <span class="meta">(AWS)</span></span><time class="side" datetime="2025-09-12" title="Published Sep 12, 2025">2025-09-12</time></li>
-      <li><span><a href="https://builder.aws.com/content/2zwJtE0MsdmLMtkgOTstKZ0bxgs/deploying-kimi-k2-on-amazon-ec2">Deploying Kimi K2 on Amazon EC2</a> <span class="meta">(AWS Builder Center · contributor)</span></span><time class="side" datetime="2025-07-16" title="Published Jul 16, 2025">2025-07-16</time></li>
+      <li><span><a href="https://aws.amazon.com/blogs/machine-learning/governed-ai-access-to-file-data-with-nasuni-and-amazon-bedrock-agentcore/">Governed AI access to file data with Nasuni and Amazon Bedrock AgentCore</a></span><time class="side" datetime="2026-12-07" title="Published Dec 7, 2026">2026-12-07</time></li>
+      <li><span><a href="https://aws.amazon.com/blogs/machine-learning/deploying-quantized-models-on-amazon-sagemaker-ai-with-unsloth/">Deploying quantized models on Amazon SageMaker AI with Unsloth</a></span><time class="side" datetime="2026-07-10" title="Published Jul 10, 2026">2026-07-10</time></li>
+      <li><span><a href="https://aws.amazon.com/blogs/apn/how-aws-and-intel-make-llms-more-accessible-and-cost-effective-with-deepseek/">How AWS and Intel make LLMs more accessible and cost-effective with DeepSeek</a></span><time class="side" datetime="2025-04-07" title="Published Apr 7, 2025">2025-04-07</time></li>
+      <li><span><a href="https://aws.amazon.com/blogs/security/automate-and-enhance-your-code-security-with-ai-powered-services/">Automate and enhance your code security with AI-powered services</a></span><time class="side" datetime="2023-11-16" title="Published Nov 16, 2023">2023-11-16</time></li>
+    </ol>
+    <h4>Security and identity</h4>
+    <ol class="ranked">
+      <li><span><a href="https://aws.amazon.com/blogs/apn/securityscorecard-and-aws-fast-track-supply-chain-risk-management/">SecurityScorecard and AWS Fast Track Supply Chain Risk Management</a></span><time class="side" datetime="2025-04-22" title="Published Apr 22, 2025">2025-04-22</time></li>
+      <li><span><a href="https://aws.amazon.com/blogs/security/detecting-and-remediating-inactive-user-accounts-with-amazon-cognito/">Detecting and remediating inactive user accounts with Amazon Cognito</a></span><time class="side" datetime="2024-04-09" title="Published Apr 9, 2024">2024-04-09</time></li>
+      <li><span><a href="https://aws.amazon.com/blogs/security/writing-iam-policies-grant-access-to-user-specific-folders-in-an-amazon-s3-bucket/">Writing IAM Policies: Grant Access to User-Specific Folders in an Amazon S3 Bucket</a> <span class="meta">(co-authored update)</span></span><time class="side" datetime="2023-11-14" title="Updated Nov 14, 2023">2023-11-14</time></li>
+      <li><span><a href="https://aws.amazon.com/blogs/compute/integrating-aws-waf-with-your-amazon-lightsail-instance/">Integrating AWS WAF with your Amazon Lightsail instance</a></span><time class="side" datetime="2023-09-26" title="Published Sep 26, 2023">2023-09-26</time></li>
+      <li><span><a href="https://aws.amazon.com/blogs/security/how-to-receive-alerts-when-your-iam-configuration-changes/">How to receive alerts when your IAM configuration changes</a> <span class="meta">(co-authored update)</span></span><time class="side" datetime="2023-07-31" title="Updated Jul 31, 2023">2023-07-31</time></li>
+    </ol>
+    <h4>Compute, storage and databases</h4>
+    <ol class="ranked">
+      <li><span><a href="https://aws.amazon.com/blogs/media/recording-mobile-video-to-amazon-s3-using-amazon-kinesis-video-streams/">Recording mobile video to Amazon S3 using Amazon Kinesis Video Streams</a></span><time class="side" datetime="2025-10-08" title="Published Oct 8, 2025">2025-10-08</time></li>
+      <li><span><a href="https://aws.amazon.com/blogs/compute/tuning-guide-for-amd-amazon-ec2-instances/">Tuning guide for AMD Amazon EC2 instances</a></span><time class="side" datetime="2025-09-12" title="Published Sep 12, 2025">2025-09-12</time></li>
+      <li><span><a href="https://aws.amazon.com/blogs/apn/building-a-cloud-native-file-system-with-cloud-native-qumulo-and-amazon-s3/">Building a Cloud Native File System with Cloud Native Qumulo and Amazon S3</a></span><time class="side" datetime="2025-04-14" title="Published Apr 14, 2025">2025-04-14</time></li>
+      <li><span><a href="https://aws.amazon.com/blogs/awsmarketplace/intel-and-cintra-optimize-amazon-rds-for-postgresql/">Intel and Cintra optimize Amazon RDS for PostgreSQL</a></span><time class="side" datetime="2025-01-02" title="Published Jan 2, 2025">2025-01-02</time></li>
+      <li><span><a href="https://aws.amazon.com/blogs/database/how-firmex-used-aws-sct-and-aws-dms-to-move-65000-on-premises-microsoft-sql-server-databases-to-an-amazon-aurora-postgresql-cluster/">How Firmex used AWS SCT and AWS DMS to move 65,000 SQL Server databases to Aurora PostgreSQL</a></span><time class="side" datetime="2024-12-09" title="Published Dec 9, 2024">2024-12-09</time></li>
+    </ol>
+    <h4>Training and certification</h4>
+    <ol class="ranked">
+      <li><span><a href="https://aws.amazon.com/blogs/training-and-certification/training-resources-for-system-integrators/">AWS Partner Network: Essential training resources for systems integrators</a></span><time class="side" datetime="2025-05-15" title="Published May 15, 2025">2025-05-15</time></li>
+      <li><span><a href="https://aws.amazon.com/blogs/training-and-certification/training-resources-for-isv-partners/">AWS Partner Network: Essential training resources for ISV partners</a></span><time class="side" datetime="2025-02-19" title="Published Feb 19, 2025">2025-02-19</time></li>
+      <li><span><a href="https://aws.amazon.com/blogs/training-and-certification/skilling-up-in-saas/">Skilling up in SaaS with AWS Training and Certification</a></span><time class="side" datetime="2024-10-09" title="Published Oct 9, 2024">2024-10-09</time></li>
+      <li><span><a href="https://aws.amazon.com/blogs/training-and-certification/upskill-for-security-careers-in-the-cloud/">Upskill and reskill for security careers in the cloud</a></span><time class="side" datetime="2023-07-05" title="Published Jul 5, 2023">2023-07-05</time></li>
+      <li><span><a href="https://aws.amazon.com/blogs/training-and-certification/build-your-serverless-knowledge-and-earn-digital-badges/">Build your serverless knowledge and earn digital badges</a></span><time class="side" datetime="2023-06-05" title="Published Jun 5, 2023">2023-06-05</time></li>
+    </ol>
+    <h3>AWS Builder Center</h3>
+    <ol class="ranked">
+      <li><span><a href="https://builder.aws.com/content/3HCGVfdpVWahew2k8uZVd16bpyV/deploying-kimi-k3-on-amazon-ec2">Deploying Kimi K3 on Amazon EC2</a></span><time class="side" datetime="2026-07-30" title="Published Jul 30, 2026">2026-07-30</time></li>
+      <li><span><a href="https://builder.aws.com/content/2zwJtE0MsdmLMtkgOTstKZ0bxgs/deploying-kimi-k2-on-amazon-ec2">Deploying Kimi K2 on Amazon EC2</a> <span class="meta">(contributor)</span></span><time class="side" datetime="2025-07-16" title="Published Jul 16, 2025">2025-07-16</time></li>
+      <li><span><a href="https://builder.aws.com/content/2kveh5D6VsyPO5MKYfsoZBOmD21/deploying-deepseek-r1-distill-llama-8b-on-aws-m7i-instance">Deploying DeepSeek-R1-Distill-Llama-8B on AWS m7i Instance</a> <span class="meta">(supporting author)</span></span><time class="side" datetime="2025-03-06" title="Published Mar 6, 2025">2025-03-06</time></li>
+    </ol>
+    <h3>Other articles and guides</h3>
+    <ol class="ranked">
+      <li><span><a href="https://github.com/dsouvage/Dylan_Resume_Guide">Dylan’s résumé guide</a> <span class="meta">(GitHub · updated)</span></span><time class="side" datetime="2026-12-09" title="Updated Dec 9, 2026">2026-12-09</time></li>
       <li><span><a href="https://goteleport.com/blog/securing-model-context-protocol-with-teleport-and-aws/">Securing Model Context Protocol (MCP) with Teleport and AWS</a> <span class="meta">(Teleport)</span></span><time class="side" datetime="2025-07-11" title="Published Jul 11, 2025">2025-07-11</time></li>
-      <li><span><a href="https://aws.amazon.com/blogs/training-and-certification/training-resources-for-system-integrators/">AWS Partner Network: Essential training resources for systems integrators</a> <span class="meta">(AWS)</span></span><time class="side" datetime="2025-05-15" title="Published May 15, 2025">2025-05-15</time></li>
-      <li><span><a href="https://aws.amazon.com/blogs/apn/securityscorecard-and-aws-fast-track-supply-chain-risk-management/">SecurityScorecard and AWS Fast Track Supply Chain Risk Management</a> <span class="meta">(AWS)</span></span><time class="side" datetime="2025-04-22" title="Published Apr 22, 2025">2025-04-22</time></li>
-      <li><span><a href="https://aws.amazon.com/blogs/apn/building-a-cloud-native-file-system-with-cloud-native-qumulo-and-amazon-s3/">Building a Cloud Native File System with Cloud Native Qumulo and Amazon S3</a> <span class="meta">(AWS)</span></span><time class="side" datetime="2025-04-14" title="Published Apr 14, 2025">2025-04-14</time></li>
-      <li><span><a href="https://aws.amazon.com/blogs/apn/how-aws-and-intel-make-llms-more-accessible-and-cost-effective-with-deepseek/">How AWS and Intel make LLMs more accessible and cost-effective with DeepSeek</a> <span class="meta">(AWS)</span></span><time class="side" datetime="2025-04-07" title="Published Apr 7, 2025">2025-04-07</time></li>
-      <li><span><a href="https://builder.aws.com/content/2kveh5D6VsyPO5MKYfsoZBOmD21/deploying-deepseek-r1-distill-llama-8b-on-aws-m7i-instance">Deploying DeepSeek-R1-Distill-Llama-8B on AWS m7i Instance</a> <span class="meta">(AWS Builder Center · supporting author)</span></span><time class="side" datetime="2025-03-06" title="Published Mar 6, 2025">2025-03-06</time></li>
-      <li><span><a href="https://aws.amazon.com/blogs/training-and-certification/training-resources-for-isv-partners/">AWS Partner Network: Essential training resources for ISV partners</a> <span class="meta">(AWS)</span></span><time class="side" datetime="2025-02-19" title="Published Feb 19, 2025">2025-02-19</time></li>
-      <li><span><a href="https://aws.amazon.com/blogs/awsmarketplace/intel-and-cintra-optimize-amazon-rds-for-postgresql/">Intel and Cintra optimize Amazon RDS for PostgreSQL</a> <span class="meta">(AWS)</span></span><time class="side" datetime="2025-01-02" title="Published Jan 2, 2025">2025-01-02</time></li>
-      <li><span><a href="https://aws.amazon.com/blogs/database/how-firmex-used-aws-sct-and-aws-dms-to-move-65000-on-premises-microsoft-sql-server-databases-to-an-amazon-aurora-postgresql-cluster/">How Firmex used AWS SCT and AWS DMS to move 65,000 SQL Server databases to Aurora PostgreSQL</a> <span class="meta">(AWS)</span></span><time class="side" datetime="2024-12-09" title="Published Dec 9, 2024">2024-12-09</time></li>
-      <li><span><a href="https://aws.amazon.com/blogs/training-and-certification/skilling-up-in-saas/">Skilling up in SaaS with AWS Training and Certification</a> <span class="meta">(AWS)</span></span><time class="side" datetime="2024-10-09" title="Published Oct 9, 2024">2024-10-09</time></li>
-      <li><span><a href="https://aws.amazon.com/blogs/security/detecting-and-remediating-inactive-user-accounts-with-amazon-cognito/">Detecting and remediating inactive user accounts with Amazon Cognito</a> <span class="meta">(AWS)</span></span><time class="side" datetime="2024-04-09" title="Published Apr 9, 2024">2024-04-09</time></li>
-      <li><span><a href="https://aws.amazon.com/blogs/security/automate-and-enhance-your-code-security-with-ai-powered-services/">Automate and enhance your code security with AI-powered services</a> <span class="meta">(AWS)</span></span><time class="side" datetime="2023-11-16" title="Published Nov 16, 2023">2023-11-16</time></li>
-      <li><span><a href="https://aws.amazon.com/blogs/security/writing-iam-policies-grant-access-to-user-specific-folders-in-an-amazon-s3-bucket/">Writing IAM Policies: Grant Access to User-Specific Folders in an Amazon S3 Bucket</a> <span class="meta">(AWS · co-authored update)</span></span><time class="side" datetime="2023-11-14" title="Updated Nov 14, 2023">2023-11-14</time></li>
-      <li><span><a href="https://aws.amazon.com/blogs/compute/integrating-aws-waf-with-your-amazon-lightsail-instance/">Integrating AWS WAF with your Amazon Lightsail instance</a> <span class="meta">(AWS)</span></span><time class="side" datetime="2023-09-26" title="Published Sep 26, 2023">2023-09-26</time></li>
       <li><span><a href="https://dsouvage.medium.com/migrating-your-local-windows-papermc-based-minecraft-server-to-unraid-6e6ec2713d47">Migrating your local Windows PaperMC based Minecraft server to Unraid</a> <span class="meta">(Medium)</span></span><time class="side" datetime="2023-08-10" title="Published Aug 10, 2023">2023-08-10</time></li>
-      <li><span><a href="https://aws.amazon.com/blogs/security/how-to-receive-alerts-when-your-iam-configuration-changes/">How to receive alerts when your IAM configuration changes</a> <span class="meta">(AWS · co-authored update)</span></span><time class="side" datetime="2023-07-31" title="Updated Jul 31, 2023">2023-07-31</time></li>
-      <li><span><a href="https://aws.amazon.com/blogs/training-and-certification/upskill-for-security-careers-in-the-cloud/">Upskill and reskill for security careers in the cloud</a> <span class="meta">(AWS)</span></span><time class="side" datetime="2023-07-05" title="Published Jul 5, 2023">2023-07-05</time></li>
-      <li><span><a href="https://aws.amazon.com/blogs/training-and-certification/build-your-serverless-knowledge-and-earn-digital-badges/">Build your serverless knowledge and earn digital badges</a> <span class="meta">(AWS)</span></span><time class="side" datetime="2023-06-05" title="Published Jun 5, 2023">2023-06-05</time></li>
       <li><span><a href="https://dsouvage.medium.com/how-to-check-the-maintainability-of-your-code-using-code-climate-for-free-on-github-175e1a7a3f0c">How to quantifiably improve maintainability of your code using Code Climate for free on GitHub</a> <span class="meta">(Medium)</span></span><time class="side" datetime="2022-01-02" title="Published Jan 2, 2022">2022-01-02</time></li>
       <li><span><a href="https://dsouvage.medium.com/how-to-convert-a-yaml-file-to-a-flattened-json-map-in-java-658095e66258">How to convert a YAML file to a flattened JSON map in Java</a> <span class="meta">(Medium)</span></span><time class="side" datetime="2021-02-23" title="Published Feb 23, 2021">2021-02-23</time></li>
     </ol>
@@ -146,22 +172,36 @@ footer { padding:13px 0 16px; margin-top:16px; border-top:2px solid var(--orange
 
   <section id="talks" aria-labelledby="h-talks">
     <h2 id="h-talks">Talks <small>15</small></h2>
+    <h3>AI security and reliability</h3>
+    <ol class="ranked">
+      <li><span><a href="https://www.sonatype.com/resources/webinars/autonomous-development-meets-risk">Autonomous Development Meets Real-World Risk</a> <span class="meta">(Sonatype · panel)</span></span><time class="side" datetime="2026-03-11" title="Presented Mar 11, 2026">2026-03-11</time></li>
+      <li><span><a href="https://www.hackerone.com/events/ai-security-at-scale-with-aws">Secure Smarter: AI Security at Scale with Shopify, AWS, and HackerOne</a> <span class="meta">(HackerOne · webinar)</span></span><time class="side" datetime="2025-12-03" title="Presented Dec 3, 2025">2025-12-03</time></li>
+      <li><span><a href="https://goteleport.com/securing-the-future-how-to-safeguard-mcp-and-agentic-ai-with-teleport-and-aws/">Securing the Future: How to Safeguard MCP and Agentic AI with Teleport and AWS</a> <span class="meta">(Teleport · webinar)</span></span><time class="side" datetime="2025-08-27" title="Presented Aug 27, 2025">2025-08-27</time></li>
+      <li><span><a href="https://www.hackerone.com/events/genai-risk-best-practices-webinar">Deploy GenAI with Confidence: Best Practices to Reduce AI Application Risk</a> <span class="meta">(HackerOne · panel)</span></span><time class="side" datetime="2025-05-28" title="Presented May 28, 2025">2025-05-28</time></li>
+      <li><span><a href="https://www.gremlin.com/webinars/improving-resilience-for-genai-workloads-on-aws">Improving Resilience for GenAI Workloads on AWS</a> <span class="meta">(Gremlin · roundtable)</span></span><time class="side" datetime="2025-02-27" title="Presented Feb 27, 2025">2025-02-27</time></li>
+    </ol>
+    <h3>Cloud security, compliance and resilience</h3>
     <ol class="ranked">
       <li><span><a href="https://resources.ironmountain.com/videos-and-webinars/a/architecting-trust-why-compliance-is-the-secret-engine-of-digital-transformation">Architecting Trust: Why Compliance is the Secret Engine of Digital Transformation</a> <span class="meta">(Iron Mountain · panel)</span></span><time class="side" datetime="2026-05-07" title="Presented May 7, 2026">2026-05-07</time></li>
-      <li><span><a href="https://www.sonatype.com/resources/webinars/autonomous-development-meets-risk">Autonomous Development Meets Real-World Risk</a> <span class="meta">(Sonatype · panel)</span></span><time class="side" datetime="2026-03-11" title="Presented Mar 11, 2026">2026-03-11</time></li>
       <li><span><a href="https://www.scworld.com/cybercast/beyond-the-hype-the-cybersecurity-trends-cisos-are-keeping-an-eye-on-in-2026">Beyond the Hype: The Cybersecurity Trends CISOs are Keeping an Eye on in 2026</a> <span class="meta">(SC Media · panel)</span></span><time class="side" datetime="2026-01-15" title="Presented Jan 15, 2026">2026-01-15</time></li>
+      <li><span><a href="https://jumpcloud.com/blog/evolving-threats-expanding-solutions">IT Security Panel with AWS — JumpCloudLand 2025</a> <span class="meta">(JumpCloudLand · panel)</span></span><time class="side" datetime="2025-01-28" title="Presented Jan 28, 2025">2025-01-28</time></li>
+      <li><span><a href="https://www.gremlin.com/webinars/building-resilience-from-architecture-to-production-with-aws-gremlin">Building Resilience from Architecture to Production with AWS &amp; Gremlin</a> <span class="meta">(Gremlin · webinar)</span></span><time class="side" datetime="2024-11-07" title="Presented Nov 7, 2024">2024-11-07</time></li>
+      <li><span><a href="https://www.brighttalk.com/webcast/19220/626646">Unlocking Secure Access: Integrating IAM with Okta, DoControl &amp; AWS</a> <span class="meta">(BrightTALK · webinar)</span></span><time class="side" datetime="2024-10-15" title="Presented Oct 15, 2024">2024-10-15</time></li>
+    </ol>
+    <h3>Open source and developer tools</h3>
+    <ol class="ranked">
       <li><span><a href="https://www.linkedin.com/feed/update/urn:li:activity:7412156850156044288/">State of DevOps — Sonatype</a> <span class="meta">(Sonatype · video)</span></span><time class="side" datetime="2025-12-31" title="Published Dec 31, 2025">2025-12-31</time></li>
       <li><span><a href="https://www.youtube.com/watch?v=RPH9_ulyA4M">History of Sonatype</a> <span class="meta">(AWS · video)</span></span><time class="side" datetime="2025-12-15" title="Published Dec 15, 2025">2025-12-15</time></li>
       <li><span><a href="https://www.youtube.com/watch?v=DdnZyXNsljQ">Open source security with Sonatype</a> <span class="meta">(AWS · video)</span></span><time class="side" datetime="2025-12-15" title="Published Dec 15, 2025">2025-12-15</time></li>
       <li><span><a href="https://www.youtube.com/watch?v=SRiaSI_5lw0">Enabling developer velocity with Sonatype</a> <span class="meta">(AWS · video)</span></span><time class="side" datetime="2025-12-15" title="Published Dec 15, 2025">2025-12-15</time></li>
       <li><span><a href="https://www.youtube.com/watch?v=7fcj7d5G4q4">Open source large language models with Sonatype</a> <span class="meta">(AWS · video)</span></span><time class="side" datetime="2025-12-15" title="Published Dec 15, 2025">2025-12-15</time></li>
-      <li><span><a href="https://www.hackerone.com/events/ai-security-at-scale-with-aws">Secure Smarter: AI Security at Scale with Shopify, AWS, and HackerOne</a> <span class="meta">(HackerOne · webinar)</span></span><time class="side" datetime="2025-12-03" title="Presented Dec 3, 2025">2025-12-03</time></li>
-      <li><span><a href="https://goteleport.com/securing-the-future-how-to-safeguard-mcp-and-agentic-ai-with-teleport-and-aws/">Securing the Future: How to Safeguard MCP and Agentic AI with Teleport and AWS</a> <span class="meta">(Teleport · webinar)</span></span><time class="side" datetime="2025-08-27" title="Presented Aug 27, 2025">2025-08-27</time></li>
-      <li><span><a href="https://www.hackerone.com/events/genai-risk-best-practices-webinar">Deploy GenAI with Confidence: Best Practices to Reduce AI Application Risk</a> <span class="meta">(HackerOne · panel)</span></span><time class="side" datetime="2025-05-28" title="Presented May 28, 2025">2025-05-28</time></li>
-      <li><span><a href="https://www.gremlin.com/webinars/improving-resilience-for-genai-workloads-on-aws">Improving Resilience for GenAI Workloads on AWS</a> <span class="meta">(Gremlin · roundtable)</span></span><time class="side" datetime="2025-02-27" title="Presented Feb 27, 2025">2025-02-27</time></li>
-      <li><span><a href="https://jumpcloud.com/blog/evolving-threats-expanding-solutions">IT Security Panel with AWS — JumpCloudLand 2025</a> <span class="meta">(JumpCloudLand · panel)</span></span><time class="side" datetime="2025-01-28" title="Presented Jan 28, 2025">2025-01-28</time></li>
-      <li><span><a href="https://www.gremlin.com/webinars/building-resilience-from-architecture-to-production-with-aws-gremlin">Building Resilience from Architecture to Production with AWS &amp; Gremlin</a> <span class="meta">(Gremlin · webinar)</span></span><time class="side" datetime="2024-11-07" title="Presented Nov 7, 2024">2024-11-07</time></li>
-      <li><span><a href="https://www.brighttalk.com/webcast/19220/626646">Unlocking Secure Access: Integrating IAM with Okta, DoControl &amp; AWS</a> <span class="meta">(BrightTALK · webinar)</span></span><time class="side" datetime="2024-10-15" title="Presented Oct 15, 2024">2024-10-15</time></li>
+    </ol>
+  </section>
+
+  <section id="papers" aria-labelledby="h-papers">
+    <h2 id="h-papers">Papers <small>1</small></h2>
+    <ol class="ranked">
+      <li><span><a href="https://github.com/dsouvage/vulnerability-response-paper">Measuring AI-Assisted Rediscovery and Vulnerability Response from Public Records</a> <span class="meta">(working paper · UC Berkeley)</span></span><time class="side" datetime="2026-12-04" title="Paper dated Dec 4, 2026">2026-12-04</time></li>
     </ol>
   </section>
 
@@ -201,10 +241,8 @@ footer { padding:13px 0 16px; margin-top:16px; border-top:2px solid var(--orange
   </section>
 
   <section id="open-source" aria-labelledby="h-open-source">
-    <h2 id="h-open-source">Open Source <small>3</small></h2>
+    <h2 id="h-open-source">Open Source <small>1</small></h2>
     <ol class="ranked">
-      <li><span><a href="https://github.com/dsouvage/Dylan_Resume_Guide">Dylan’s résumé guide</a> <span class="meta">(Resumizer AI skill and career advice)</span></span><time class="side" datetime="2026-12-09" title="Updated Dec 9, 2026">2026-12-09</time></li>
-      <li><span><a href="https://github.com/dsouvage/vulnerability-response-paper">Measuring AI-Assisted Rediscovery and Vulnerability Response from Public Records</a> <span class="meta">(working paper, code and data)</span></span><time class="side" datetime="2026-12-04" title="Paper dated Dec 4, 2026">2026-12-04</time></li>
       <li><span><a href="https://github.com/aws-samples/sample-aws-modernization-with-qumulo">Qumulo on AWS Workshop</a> <span class="meta">(AWS Samples)</span></span><time class="side" datetime="2025-03-03" title="Repository created Mar 3, 2025">2025-03-03</time></li>
     </ol>
   </section>
