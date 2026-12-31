@@ -45,9 +45,6 @@ h2 small,.meta,.side,.note,.zip,footer { font-size:12px; color:var(--muted); fon
 .note { margin-bottom:7px }
 .stats a,.zip { color:#983800 }
 .note a { text-decoration:underline }
-.runs { color:var(--muted); font-size:12px; margin-left:4px }
-.runs a { white-space:nowrap }
-.runs a span { color:#983800 }
 footer { padding:13px 0 16px; margin-top:16px; border-top:2px solid var(--orange); text-align:center }
 @media (max-width:820px) {
   body { width:100%; margin:0 }
@@ -64,9 +61,6 @@ footer { padding:13px 0 16px; margin-top:16px; border-top:2px solid var(--orange
   .ranked .meta { grid-column:2; grid-row:2 }
   .side { grid-column:3; grid-row:2; padding-left:0 }
   .ranked li+li { border-top:1px dotted var(--rule) }
-  #submissions li>span:first-of-type { display:block; grid-column:2 }
-  #submissions .runs { display:block; margin:2px 0 0; line-height:1.9 }
-  #submissions .side { grid-row:1 }
   footer { line-height:2 }
 }
 @media (max-width:430px) {
@@ -182,7 +176,7 @@ footer { padding:13px 0 16px; margin-top:16px; border-top:2px solid var(--orange
   <section id="qarena" aria-labelledby="h-qarena">
     <h2 id="h-qarena">QArena <small>10 proved optima</small></h2>
     <p class="stats"><a href="https://qarena.ai/u/dsouvage">@dsouvage</a> · <a href="https://qarena.ai/rankings">#1 overall</a> · 57 gold · 63 silver · 5 bronze · 115 records <span class="meta">(as of <time datetime="2026-12-31">2026-12-31</time> UTC)</span></p>
-    <p class="note">QArena credited these AI-assisted proofs of optimality under its <a href="https://qarena.ai/docs">benchmark rules</a>. See also my <a href="#submissions">recent submissions</a>.</p>
+    <p class="note">QArena credited these AI-assisted proofs of optimality under its <a href="https://qarena.ai/docs">benchmark rules</a>.</p>
     <ol class="ranked">
       <li><span><a href="https://qarena.ai/b/emitter/leaderboard?i=grid-4x4">Photonic grid, 4×4</a> <span class="meta">(7 gates, 4 emitters) · <a class="zip" aria-label="Download proof for Photonic grid, 4×4 (ZIP)" href="https://qarena.ai/proofs/emitter/grid-4x4/emitter-grid-4x4-dsouvage.zip">proof.zip</a></span></span><time class="side" datetime="2026-12-29" title="Verified Dec 29, 2026">2026-12-29</time></li>
       <li><span><a href="https://qarena.ai/b/emitter/leaderboard?i=grid-6x6">Photonic grid, 6×6</a> <span class="meta">(17 gates, 6 emitters) · <a class="zip" aria-label="Download proof for Photonic grid, 6×6 (ZIP)" href="https://qarena.ai/proofs/emitter/grid-6x6/emitter-grid-6x6-dsouvage.zip">proof.zip</a></span></span><time class="side" datetime="2026-12-29" title="Verified Dec 29, 2026">2026-12-29</time></li>
@@ -194,29 +188,6 @@ footer { padding:13px 0 16px; margin-top:16px; border-top:2px solid var(--orange
       <li><span><a href="https://qarena.ai/b/flagcheck/leaderboard?i=z16-t2-a5">Flagged parity check, weight 16</a> <span class="meta">(24 CX, 4 ancillas, 5 measurements) · <a class="zip" aria-label="Download proof for Flagged parity check, weight 16 (ZIP)" href="https://qarena.ai/proofs/flagcheck/z08-t2-a4/flagcheck-dsouvage.zip">proof.zip</a></span></span><time class="side" datetime="2026-12-29" title="Verified Dec 29, 2026">2026-12-29</time></li>
       <li><span><a href="https://qarena.ai/b/distill/leaderboard?i=tri96-k2-p100">Two-output T-state distillation, p = 1/100</a> <span class="meta">(cost ≈ 8.0513663855) · <a class="zip" aria-label="Download proof for Two-output T-state distillation, p = 1/100 (ZIP)" href="https://qarena.ai/proofs/distill/tri96-k2-p100/distill-k2-p100-dsouvage.zip">proof.zip</a></span></span><time class="side" datetime="2026-12-29" title="Verified Dec 29, 2026">2026-12-29</time></li>
       <li><span><a href="https://qarena.ai/b/distill/leaderboard?i=tri96-k2-p1000">Two-output T-state distillation, p = 1/1000</a> <span class="meta">(cost ≈ 14.3977404717) · <a class="zip" aria-label="Download proof for Two-output T-state distillation, p = 1/1000 (ZIP)" href="https://qarena.ai/proofs/distill/tri96-k2-p1000/distill-k2-p1000-dsouvage.zip">proof.zip</a></span></span><time class="side" datetime="2026-12-29" title="Verified Dec 29, 2026">2026-12-29</time></li>
-    </ol>
-  </section>
-
-  <section id="submissions" aria-labelledby="h-submissions">
-    <h2 id="h-submissions">QArena submissions <small>33 accepted</small></h2>
-    <p class="note">Each link opens a verifier result. Dates are in UTC. QArena awards <a href="#qarena">proof credit</a> separately.</p>
-    <ol class="ranked">
-      <li><span>Autocallable pricing · Toffoli-qubits <span class="runs"><a href="https://qarena.ai/b/finpayoff/s/79" title="Autocallable pricing #79">2,054,800 <span>#79</span></a> · <a href="https://qarena.ai/b/finpayoff/s/78" title="Autocallable pricing #78">2,055,240 <span>#78</span></a> · <a href="https://qarena.ai/b/finpayoff/s/77" title="Autocallable pricing #77">2,055,680 <span>#77</span></a></span></span><time class="side" datetime="2026-12-31" title="Submitted Dec 31, 2026">2026-12-31</time></li>
-      <li><span>FeMoco factorization · QPE cost <span class="runs"><a href="https://qarena.ai/b/chemfactor/s/70" title="FeMoco factorization #70">1,331,404 <span>#70</span></a> · <a href="https://qarena.ai/b/chemfactor/s/69" title="FeMoco factorization #69">1,331,416 <span>#69</span></a></span></span><time class="side" datetime="2026-12-31" title="Submitted Dec 31, 2026">2026-12-31</time></li>
-      <li><span>J₁–J₂ energy bounds <span class="runs"><a href="https://qarena.ai/b/energy/s/56" title="J₁–J₂ energy bounds #56">10×10 · 1/2 <span>#56</span></a> · <a href="https://qarena.ai/b/energy/s/55" title="J₁–J₂ energy bounds #55">8×8 · 1/2 <span>#55</span></a> · <a href="https://qarena.ai/b/energy/s/54" title="J₁–J₂ energy bounds #54">10×10 · 11/20 <span>#54</span></a></span></span><time class="side" datetime="2026-12-31" title="Submitted Dec 31, 2026">2026-12-31</time></li>
-      <li><span>Energy lower bounds <span class="runs"><a href="https://qarena.ai/b/chemlower/s/40" title="Energy lower bounds #40">Hubbard <span>#40</span></a></span></span><time class="side" datetime="2026-12-31" title="Submitted Dec 31, 2026">2026-12-31</time></li>
-      <li><span>HHL angle circuits <span class="runs"><a href="https://qarena.ai/b/asin/s/54" title="HHL angle circuits #54">measured <span>#54</span></a> · <a href="https://qarena.ai/b/asin/s/53" title="HHL angle circuits #53">unitary <span>#53</span></a></span></span><time class="side" datetime="2026-12-31" title="Submitted Dec 31, 2026">2026-12-31</time></li>
-      <li><span>Magic state distillation <span class="runs"><a href="https://qarena.ai/b/distill/s/54" title="Magic state distillation #54">2 CCZ · p = 0.001 <span>#54</span></a></span></span><time class="side" datetime="2026-12-31" title="Submitted Dec 31, 2026">2026-12-31</time></li>
-      <li><span>Factory transport <span class="runs"><a href="https://qarena.ai/b/factorymove/s/29" title="Factory transport #29">n = 2 <span>#29</span></a> · <a href="https://qarena.ai/b/factorymove/s/28" title="Factory transport #28">n = 4 <span>#28</span></a></span></span><time class="side" datetime="2026-12-31" title="Submitted Dec 31, 2026">2026-12-31</time></li>
-      <li><span>Zoned atom transport <span class="runs"><a href="https://qarena.ai/b/zoned/s/53" title="Zoned atom transport #53">distance 7 <span>#53</span></a></span></span><time class="side" datetime="2026-12-31" title="Submitted Dec 31, 2026">2026-12-31</time></li>
-      <li><span>Photonic fusion <span class="runs"><a href="https://qarena.ai/b/fusion/s/57" title="Photonic fusion #57">4×4 <span>#57</span></a></span></span><time class="side" datetime="2026-12-31" title="Submitted Dec 31, 2026">2026-12-31</time></li>
-      <li><span>42-qubit circuit simulation <span class="runs"><a href="https://qarena.ai/b/simlayout/s/86" title="42-qubit circuit simulation #86">Frontier total <span>#86</span></a> · <a href="https://qarena.ai/b/simlayout/s/85" title="42-qubit circuit simulation #85">JUPITER total <span>#85</span></a> · <a href="https://qarena.ai/b/simlayout/s/84" title="42-qubit circuit simulation #84">Frontier <span>#84</span></a></span></span><time class="side" datetime="2026-12-31" title="Submitted Dec 31, 2026">2026-12-31</time></li>
-      <li><span>LABS parity networks <span class="runs"><a href="https://qarena.ai/b/pnet/s/124" title="LABS parity networks #124">40 bits <span>#124</span></a> · <a href="https://qarena.ai/b/pnet/s/123" title="LABS parity networks #123">32 bits <span>#123</span></a> · <a href="https://qarena.ai/b/pnet/s/122" title="LABS parity networks #122">64 bits <span>#122</span></a></span></span><time class="side" datetime="2026-12-31" title="Submitted Dec 31, 2026">2026-12-31</time></li>
-      <li><span>Stack wiring <span class="runs"><a href="https://qarena.ai/b/stackwire/s/50" title="Stack wiring #50">Gross <span>#50</span></a> · <a href="https://qarena.ai/b/stackwire/s/48" title="Stack wiring #48">Two-Gross <span>#48</span></a> · <a href="https://qarena.ai/b/stackwire/s/47" title="Stack wiring #47">Gross <span>#47</span></a></span></span><time class="side" datetime="2026-12-30" title="Submitted Dec 30, 2026">2026-12-30</time></li>
-      <li><span>Magic state distillation <span class="runs"><a href="https://qarena.ai/b/distill/s/53" title="Magic state distillation #53">2 CCZ · p = 0.01 <span>#53</span></a> · <a href="https://qarena.ai/b/distill/s/52" title="Magic state distillation #52">2 CCZ · p = 0.001 <span>#52</span></a> · <a href="https://qarena.ai/b/distill/s/51" title="Magic state distillation #51">8 T · p = 0.001 <span>#51</span></a></span></span><time class="side" datetime="2026-12-30" title="Submitted Dec 30, 2026">2026-12-30</time></li>
-      <li><span>Hidden linear function <span class="runs"><a href="https://qarena.ai/b/hlfdepth/s/58" title="Hidden linear function #58">2×4 grid <span>#58</span></a></span></span><time class="side" datetime="2026-12-30" title="Submitted Dec 30, 2026">2026-12-30</time></li>
-      <li><span>Photonic fusion <span class="runs"><a href="https://qarena.ai/b/fusion/s/56" title="Photonic fusion #56">5×5 <span>#56</span></a> · <a href="https://qarena.ai/b/fusion/s/55" title="Photonic fusion #55">5×8 <span>#55</span></a></span></span><time class="side" datetime="2026-12-30" title="Submitted Dec 30, 2026">2026-12-30</time></li>
-      <li><span>Energy lower bounds <span class="runs"><a href="https://qarena.ai/b/chemlower/s/39" title="Energy lower bounds #39">stretched N₂ <span>#39</span></a> · <a href="https://qarena.ai/b/chemlower/s/38" title="Energy lower bounds #38">H₈ ring <span>#38</span></a></span></span><time class="side" datetime="2026-12-30" title="Submitted Dec 30, 2026">2026-12-30</time></li>
     </ol>
   </section>
 
