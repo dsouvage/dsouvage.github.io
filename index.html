@@ -46,10 +46,9 @@ section { counter-reset:row }
 .meta { margin-left:3px }
 .side,.zip { text-align:right; white-space:nowrap }
 .side { font-variant-numeric:tabular-nums; padding-left:6px }
-.stats,.note { margin:0 0 3px 37px }
-.stats { font-size:13px }
+.note { margin:0 0 3px 37px }
 .note { margin-bottom:7px }
-.stats a,.zip { color:#983800 }
+h2 small a,.zip { color:#983800 }
 .note a { text-decoration:underline }
 footer { padding:13px 0 16px; margin-top:16px; border-top:2px solid var(--orange); text-align:center }
 @media (max-width:910px) {
@@ -60,7 +59,7 @@ footer { padding:13px 0 16px; margin-top:16px; border-top:2px solid var(--orange
   nav a { padding:3px 0 }
   .ext { gap:10px; font-size:12px }
   .ranked li { padding:6px 0; grid-template-columns:1.5em 1fr auto; gap:2px 7px }
-  .stats,.note,h3,h4 { margin-left:28px }
+  .note,h3,h4 { margin-left:28px }
   .meta { margin-left:0 }
   .ranked li>span:first-of-type { display:contents }
   .ranked li>span>a { grid-column:2/-1 }
@@ -206,8 +205,7 @@ footer { padding:13px 0 16px; margin-top:16px; border-top:2px solid var(--orange
   </section>
 
   <section id="qarena" aria-labelledby="h-qarena">
-    <h2 id="h-qarena">QArena <small>27 proved optima</small></h2>
-    <p class="stats"><a href="https://qarena.ai/u/dsouvage">@dsouvage</a> · <a href="https://qarena.ai/rankings">#2 overall</a> · #1 for proved optima · 31 gold · 86 silver · 8 bronze · 88 records <span class="meta">(as of <time datetime="2026-12-31T04:15Z">2026-12-31 04:15 UTC</time>)</span></p>
+    <h2 id="h-qarena">QArena <small>27 proved optima · <a href="https://qarena.ai/u/dsouvage">@dsouvage</a></small></h2>
     <p class="note">QArena credited these AI-assisted proofs of optimality under its <a href="https://qarena.ai/docs#proved-optimum">benchmark rules</a>. Dates show when QArena verified each proof.</p>
     <ol class="ranked">
       <li><span><a href="https://qarena.ai/b/pcover/leaderboard?i=pc2-n20">Pauli coverage, 20 qubits</a> <span class="meta">(15 settings) · <a class="zip" aria-label="View proof for Pauli coverage, 20 qubits on GitHub" href="https://github.com/dsouvage/qarena-pcover-pc2-n20">GitHub</a> · <a class="zip" aria-label="Download proof for Pauli coverage, 20 qubits (ZIP)" href="https://qarena.ai/proofs/pcover/pc2-n20/pauli20-dsouvage.zip">proof.zip</a></span></span><time class="side" datetime="2026-12-30" title="Verified Dec 30, 2026">2026-12-30</time></li>
