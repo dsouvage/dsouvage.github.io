@@ -140,7 +140,7 @@ footer { padding:13px 0 16px; margin-top:16px; border-top:2px solid var(--orange
       <button type="button" class="toggle-all" aria-controls="writing-topics" hidden>Expand all</button>
     </div>
     <div id="writing-topics" class="topics">
-      <details open>
+      <details>
         <summary><h3>AI and application security <small>4</small></h3></summary>
         <ol class="ranked">
           <li><span><a href="https://aws.amazon.com/blogs/machine-learning/governed-ai-access-to-file-data-with-nasuni-and-amazon-bedrock-agentcore/">Governed AI access to file data with Nasuni and Amazon Bedrock AgentCore</a> <span class="meta">(AWS Blog)</span></span><time class="side" datetime="2026-12-07" title="Published Dec 7, 2026">2026-12-07</time></li>
@@ -149,7 +149,7 @@ footer { padding:13px 0 16px; margin-top:16px; border-top:2px solid var(--orange
           <li><span><a href="https://aws.amazon.com/blogs/compute/integrating-aws-waf-with-your-amazon-lightsail-instance/">Integrating AWS WAF with your Amazon Lightsail instance</a> <span class="meta">(AWS Blog)</span></span><time class="side" datetime="2023-09-26" title="Published Sep 26, 2023">2023-09-26</time></li>
         </ol>
       </details>
-      <details open>
+      <details>
         <summary><h3>AI infrastructure <small>5</small></h3></summary>
         <ol class="ranked">
           <li><span><a href="https://builder.aws.com/content/3HCGVfdpVWahew2k8uZVd16bpyV/deploying-kimi-k3-on-amazon-ec2">Deploying Kimi K3 on Amazon EC2</a> <span class="meta">(AWS Builder Center)</span></span><time class="side" datetime="2026-07-30" title="Published Jul 30, 2026">2026-07-30</time></li>
@@ -185,6 +185,12 @@ footer { padding:13px 0 16px; margin-top:16px; border-top:2px solid var(--orange
           <li><span><a href="https://dsouvage.medium.com/how-to-convert-a-yaml-file-to-a-flattened-json-map-in-java-658095e66258">How to convert a YAML file to a flattened JSON map in Java</a> <span class="meta">(Medium)</span></span><time class="side" datetime="2021-02-23" title="Published Feb 23, 2021">2021-02-23</time></li>
         </ol>
       </details>
+      <details id="self-hosting">
+        <summary><h3>Self-hosting <small>1</small></h3></summary>
+        <ol class="ranked">
+          <li><span><a href="https://dsouvage.medium.com/migrating-your-local-windows-papermc-based-minecraft-server-to-unraid-6e6ec2713d47">Migrating your local Windows PaperMC based Minecraft server to Unraid</a> <span class="meta">(Medium)</span></span><time class="side" datetime="2023-08-10" title="Published Aug 10, 2023">2023-08-10</time></li>
+        </ol>
+      </details>
       <details>
         <summary><h3>Careers and training <small>6</small></h3></summary>
         <ol class="ranked">
@@ -196,11 +202,10 @@ footer { padding:13px 0 16px; margin-top:16px; border-top:2px solid var(--orange
           <li><span><a href="https://aws.amazon.com/blogs/training-and-certification/build-your-serverless-knowledge-and-earn-digital-badges/">Build your serverless knowledge and earn digital badges</a> <span class="meta">(AWS Blog)</span></span><time class="side" datetime="2023-06-05" title="Published Jun 5, 2023">2023-06-05</time></li>
         </ol>
       </details>
-      <details>
-        <summary><h3>Gaming and self-hosting <small>2</small></h3></summary>
+      <details id="gaming">
+        <summary><h3>Gaming <small>1</small></h3></summary>
         <ol class="ranked">
           <li id="substack"><span><a href="https://dylansouvage.substack.com/p/ranking-all-42-wow-gladiator-seasons">Ranking all 42 WoW Gladiator seasons from easiest to hardest</a> <span class="meta">(Substack)</span></span><time class="side" datetime="2027-01-01" title="Published Jan 1, 2027">2027-01-01</time></li>
-          <li><span><a href="https://dsouvage.medium.com/migrating-your-local-windows-papermc-based-minecraft-server-to-unraid-6e6ec2713d47">Migrating your local Windows PaperMC based Minecraft server to Unraid</a> <span class="meta">(Medium)</span></span><time class="side" datetime="2023-08-10" title="Published Aug 10, 2023">2023-08-10</time></li>
         </ol>
       </details>
     </div>
@@ -212,7 +217,7 @@ footer { padding:13px 0 16px; margin-top:16px; border-top:2px solid var(--orange
       <button type="button" class="toggle-all" aria-controls="talks-topics" hidden>Expand all</button>
     </div>
     <div id="talks-topics" class="topics">
-      <details open>
+      <details>
         <summary><h3>AI security and reliability <small>5</small></h3></summary>
         <ol class="ranked">
           <li><span><a href="https://www.sonatype.com/resources/webinars/autonomous-development-meets-risk">Autonomous Development Meets Real-World Risk</a> <span class="meta">(Sonatype · panel)</span></span><time class="side" datetime="2026-03-11" title="Presented Mar 11, 2026">2026-03-11</time></li>
@@ -339,11 +344,6 @@ footer { padding:13px 0 16px; margin-top:16px; border-top:2px solid var(--orange
   <footer><a href="https://dylansouvage.substack.com/archive">Substack archive</a> · <a href="https://muckrack.com/dylan-souvage/articles">Articles on Muck Rack</a> · <a href="https://qarena.ai/u/dsouvage">QArena profile</a> · <a href="#top">Back to top ↑</a></footer>
 </main>
 <script>
-  // Individual topics still work without JavaScript.
-  if (matchMedia('(max-width: 619px)').matches) {
-    document.querySelector('#writing-topics details:nth-child(2)').open = false;
-  }
-
   for (const button of document.querySelectorAll('.toggle-all')) {
     const topics = [...document.getElementById(button.getAttribute('aria-controls')).children];
     const section = button.closest('section').id;
