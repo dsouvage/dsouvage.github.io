@@ -15,15 +15,19 @@ body { margin:10px auto; width:min(97%,960px); background:var(--paper); color:va
 a { color:inherit; text-decoration:none }
 a:hover { text-decoration:underline; text-underline-offset:3px }
 :is(a,summary,button):focus-visible { outline:2px solid #143d83; outline-offset:2px }
-.mast { color:#111; background:var(--orange) }
-.mast .wrap,.brand,nav,.ext { display:flex; align-items:center }
-.mast .wrap { padding:5px 12px 5px 6px; gap:21px }
+.mast { font-size:13px }
+header.mast { color:#111; background:var(--orange) }
+footer.mast { margin-top:16px; border-top:2px solid var(--orange); color:var(--muted); padding:6px 0 9px }
+.mast .wrap { display:grid; grid-template-columns:172px auto 1fr; gap:16px; align-items:center; padding:5px 12px 5px 6px }
+.brand,nav { display:flex; align-items:center }
 h1 { margin:0; font-size:16px; letter-spacing:-.45px }
 .brand { gap:8px }
 .brand svg { width:30px; height:26px; padding:3px; border:1.5px solid #fff }
-nav,.ext { font-size:13px }
-nav a+a::before { display:inline-block; content:"|"; color:#7c3100; margin:0 9px }
-.ext { margin-left:auto; gap:15px }
+.back { justify-self:start; padding-left:6px }
+nav { flex-wrap:wrap }
+nav a { white-space:nowrap }
+.sections a+a::before { display:inline-block; content:"|"; opacity:.6; margin:0 9px }
+.ext { justify-self:end; gap:0 13px }
 .ext a::after { content:"↗"; padding-left:3px; font-family:Arial,sans-serif }
 main { padding:0 20px; --gutter:28px; --gap:9px; --indent:calc(var(--gutter) + var(--gap)) }
 section { margin-top:18px }
@@ -44,10 +48,9 @@ h3 small,.proof-group small { margin-left:5px }
   justify-self:end; margin-right:3px; transform:rotate(-45deg) }
 .topics details[open] summary::before { transform:rotate(45deg) translate(-1px,-1px) }
 .topics .ranked { margin:2px 0 6px }
-nav a { white-space:nowrap }
 #about p { margin:5px 0; line-height:1.5 }
 #about a { color:#983800; text-decoration:underline; text-underline-offset:2px; white-space:nowrap }
-h2 small,h3 small,.proof-group small,.meta,.side,.note,.zip,footer { font-size:12px; color:var(--muted); font-weight:normal; letter-spacing:0 }
+h2 small,h3 small,.proof-group small,.meta,.side,.note,.zip { font-size:12px; color:var(--muted); font-weight:normal; letter-spacing:0 }
 .ranked { padding:0; margin:0; list-style:none; counter-reset:row }
 .ranked>li { display:grid; grid-template-columns:var(--gutter) minmax(0,1fr) auto; column-gap:var(--gap); padding:3px 0;
   align-items:baseline; font-variant-numeric:tabular-nums; counter-increment:row }
@@ -61,14 +64,16 @@ h2 small,h3 small,.proof-group small,.meta,.side,.note,.zip,footer { font-size:1
 .proof-group { font-size:13px; font-weight:bold; margin:13px 0 2px var(--indent) }
 .note { margin:6px 0 7px var(--indent) }
 .note a { text-decoration:underline }
-footer { padding:13px 0 16px; margin-top:16px; border-top:2px solid var(--orange); text-align:center }
+@media (max-width:949px) {
+  .mast .wrap { grid-template-columns:172px 1fr; gap:2px 10px; padding:6px 12px }
+  .sections { grid-area:2 / 1 / 3 / -1; margin-left:38px }
+  .back { padding:0 }
+  .ext { column-gap:10px; font-size:12px }
+  nav a { padding:3px 0 }
+}
 @media (max-width:910px) {
   body { width:100%; margin:0 }
   main { padding:0 12px; --gutter:21px; --gap:7px }
-  .mast .wrap { gap:4px 10px; flex-wrap:wrap; padding:8px 12px }
-  nav { order:3; flex-basis:100%; margin-left:38px; flex-wrap:wrap }
-  nav a { padding:3px 0 }
-  .ext { gap:10px; font-size:12px }
   .ranked>li { padding:6px 0; row-gap:2px }
   .meta { margin-left:0 }
   .ranked li>span:first-of-type { display:contents }
@@ -78,26 +83,23 @@ footer { padding:13px 0 16px; margin-top:16px; border-top:2px solid var(--orange
   #research h3 small { margin-left:0 }
   .side { grid-column:3; grid-row:2; padding-left:0 }
   .ranked li+li { border-top:1px dotted var(--rule) }
-  footer { line-height:2 }
-  footer a { white-space:nowrap }
 }
-@media (max-width:430px) {
-  .mast .wrap { display:grid; grid-template-columns:max-content 1fr auto }
-  h1 { grid-column:1 / 3 }
-  nav { margin:0; font-size:12px; grid-column:1/-1; flex-wrap:wrap }
-  nav a+a::before { margin:0 6px }
-  .ext { display:contents }
-  .ext a:last-child { grid-area:1 / 3; justify-self:end }
-  .ext a:not(:last-child) { order:4 }
+@media (max-width:620px) {
+  .mast .wrap { grid-template-columns:1fr; gap:2px; padding:8px 12px }
+  .sections { grid-area:auto; margin-left:0 }
+  .ext { justify-self:start; column-gap:13px }
   .ext a::after { content:none }
+  .mast { font-size:12px }
+  footer.mast { padding:0 }
 }
 @media (max-width:380px) {
-  nav a+a::before { margin:0 4px }
-  nav { font-size:11px }
+  .sections a+a::before { margin:0 6px }
+  .ext { column-gap:8px }
   h1 { font-size:14px }
 }
 @media (pointer:coarse) {
   .topics summary,.toggle-all { min-height:44px }
+  .mast nav a,.back { padding-block:6px }
 }
 </style>
 </head>
@@ -111,17 +113,19 @@ footer { padding:13px 0 16px; margin-top:16px; border-top:2px solid var(--orange
       </svg>
       Dylan Souvage
     </a></h1>
-    <nav aria-label="Sections">
+    <nav class="sections" aria-label="Sections">
       <a href="#writing">writing</a>
       <a href="#talks">talks</a>
       <a href="#research">research</a>
       <a href="#open-source">open source</a>
     </nav>
-    <div class="ext">
+    <nav class="ext" aria-label="Profiles">
       <a href="https://github.com/dsouvage" rel="me">GitHub</a>
-      <a href="https://muckrack.com/dylan-souvage/portfolio" rel="me">Muck Rack</a>
+      <a href="https://dylansouvage.substack.com/archive" rel="me">Substack</a>
+      <a href="https://muckrack.com/dylan-souvage/articles" rel="me">Muck Rack</a>
+      <a href="https://qarena.ai/u/dsouvage" rel="me">QArena</a>
       <a href="https://www.linkedin.com/in/dylan-souvage/" rel="me">LinkedIn</a>
-    </div>
+    </nav>
   </div>
 </header>
 
@@ -333,20 +337,50 @@ footer { padding:13px 0 16px; margin-top:16px; border-top:2px solid var(--orange
   </section>
 
   <section id="open-source" aria-labelledby="h-open-source">
-    <h2 id="h-open-source">Open source <small>3</small></h2>
-    <ol class="ranked">
-      <li><span><a href="https://github.com/dsouvage/guide-kiro-power">Sonatype Guide Kiro Power</a> <span class="meta">(fork · dependency checks)</span></span><time class="side" datetime="2026-03-16" title="Fork created Mar 16, 2026">2026-03-16</time></li>
-      <li><span><a href="https://github.com/aws-samples/sample-aws-modernization-with-qumulo">Qumulo on AWS Workshop</a> <span class="meta">(AWS Samples · contributor)</span></span><time class="side" datetime="2025-03-03" title="Repository created Mar 3, 2025">2025-03-03</time></li>
-      <li><span><a href="https://github.com/dsouvage/JavaYAMLtoFlatMap">JavaYAMLtoFlatMap</a> <span class="meta">(flatten YAML into a Java map)</span></span><time class="side" datetime="2021-02-23" title="Repository created Feb 23, 2021">2021-02-23</time></li>
-    </ol>
+    <div class="section-head">
+      <h2 id="h-open-source">Open source <small>3</small></h2>
+      <button type="button" class="toggle-all" aria-controls="open-source-topics" hidden>Expand all</button>
+    </div>
+    <div id="open-source-topics" class="topics">
+      <details id="developer-tools">
+        <summary><h3>Developer tools <small>2</small></h3></summary>
+        <ol class="ranked">
+          <li><span><a href="https://github.com/dsouvage/guide-kiro-power">Sonatype Guide Kiro Power</a> <span class="meta">(fork · dependency checks)</span></span><time class="side" datetime="2026-03-16" title="Fork created Mar 16, 2026">2026-03-16</time></li>
+          <li><span><a href="https://github.com/dsouvage/JavaYAMLtoFlatMap">JavaYAMLtoFlatMap</a> <span class="meta">(flatten YAML into a Java map)</span></span><time class="side" datetime="2021-02-23" title="Repository created Feb 23, 2021">2021-02-23</time></li>
+        </ol>
+      </details>
+      <details id="cloud-workshops">
+        <summary><h3>Cloud workshops <small>1</small></h3></summary>
+        <ol class="ranked">
+          <li><span><a href="https://github.com/aws-samples/sample-aws-modernization-with-qumulo">Qumulo on AWS Workshop</a> <span class="meta">(AWS Samples · contributor)</span></span><time class="side" datetime="2025-03-03" title="Repository created Mar 3, 2025">2025-03-03</time></li>
+        </ol>
+      </details>
+    </div>
   </section>
-
-  <footer><a href="https://dylansouvage.substack.com/archive">Substack archive</a> · <a href="https://muckrack.com/dylan-souvage/articles">Articles on Muck Rack</a> · <a href="https://qarena.ai/u/dsouvage">QArena profile</a> · <a href="#top">Back to top ↑</a></footer>
 </main>
+
+<footer class="mast">
+  <div class="wrap">
+    <a class="back" href="#top">Back to top ↑</a>
+    <nav class="sections" aria-label="Sections">
+      <a href="#writing">writing</a>
+      <a href="#talks">talks</a>
+      <a href="#research">research</a>
+      <a href="#open-source">open source</a>
+    </nav>
+    <nav class="ext" aria-label="Profiles">
+      <a href="https://github.com/dsouvage" rel="me">GitHub</a>
+      <a href="https://dylansouvage.substack.com/archive" rel="me">Substack</a>
+      <a href="https://muckrack.com/dylan-souvage/articles" rel="me">Muck Rack</a>
+      <a href="https://qarena.ai/u/dsouvage" rel="me">QArena</a>
+      <a href="https://www.linkedin.com/in/dylan-souvage/" rel="me">LinkedIn</a>
+    </nav>
+  </div>
+</footer>
 <script>
   for (const button of document.querySelectorAll('.toggle-all')) {
     const topics = [...document.getElementById(button.getAttribute('aria-controls')).children];
-    const section = button.closest('section').id;
+    const section = button.closest('section').id.replaceAll('-', ' ');
     const allOpen = () => topics.every(topic => topic.open);
     function updateLabel() {
       button.textContent = allOpen() ? 'Collapse all' : 'Expand all';
