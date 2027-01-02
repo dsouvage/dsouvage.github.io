@@ -36,7 +36,7 @@ h2+h3,h3+h4 { margin-top:5px }
 nav a { white-space:nowrap }
 #about p { margin:5px 0; line-height:1.5 }
 #about a { color:#983800; text-decoration:underline; text-underline-offset:2px; white-space:nowrap }
-h2 small,.meta,.side,.note,.zip,footer { font-size:12px; color:var(--muted); font-weight:normal; letter-spacing:0 }
+h2 small,h3 small,.meta,.side,.note,.zip,footer { font-size:12px; color:var(--muted); font-weight:normal; letter-spacing:0 }
 section { counter-reset:row }
 .ranked { padding:0; margin:0; list-style:none }
 .ranked li { display:grid; grid-template-columns:2em 1fr auto; column-gap:9px; padding:3px 0;
@@ -48,7 +48,7 @@ section { counter-reset:row }
 .side { font-variant-numeric:tabular-nums; padding-left:6px }
 .note { margin:0 0 3px 37px }
 .note { margin-bottom:7px }
-h2 small a,.zip { color:#983800 }
+h2 small a,h3 small a,.zip { color:#983800 }
 .note a { text-decoration:underline }
 footer { padding:13px 0 16px; margin-top:16px; border-top:2px solid var(--orange); text-align:center }
 @media (max-width:910px) {
@@ -205,7 +205,11 @@ footer { padding:13px 0 16px; margin-top:16px; border-top:2px solid var(--orange
   </section>
 
   <section id="writing" aria-labelledby="h-writing">
-    <h2 id="h-writing">Writing <small>27</small></h2>
+    <h2 id="h-writing">Writing <small>28</small></h2>
+    <h3 id="substack">Substack <small>· <a href="https://dylansouvage.substack.com/archive">all posts ↗</a></small></h3>
+    <ol class="ranked">
+      <li><span><a href="https://dylansouvage.substack.com/p/ranking-all-42-wow-gladiator-seasons">Ranking all 42 WoW Gladiator seasons from easiest to hardest</a></span><time class="side" datetime="2027-01-01" title="Published Jan 1, 2027">2027-01-01</time></li>
+    </ol>
     <h3>AWS Blogs</h3>
     <h4>AI and machine learning</h4>
     <ol class="ranked">
